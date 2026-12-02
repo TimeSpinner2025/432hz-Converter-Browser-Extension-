@@ -1,0 +1,32 @@
+432Hz Converter v4.2 — Pitch funktioniert, keine Klicks
+
+PROBLEM (v4.1):
+  Pitch-Shift über playbackRate=freq/440 funktioniert nicht auf YouTube,
+  weil YouTube playbackRate periodisch auf 1.0 zurücksetzt (bei Seek,
+  Qualitätswechsel, Werbung etc.) → kein hörbarer Ton-Unterschied.
+
+FIX (v4.2) — Pitch im AudioWorklet, playbackRate unberührt:
+  ratio = freq/440 wird als AudioWorklet-Parameter gesetzt.
+  Der Pitch-Shift passiert im AudioContext, völlig unabhängig von YouTube.
+  playbackRate wird nicht mehr angefasst.
+  Tempo: -1.8% bei 432Hz (kaum wahrnehmbar).
+
+BUFFER-DRIFT (unvermeidbar bei ratio < 1):
+  fill wächst mit ~0.018/sample. Harter Reset → Klick (alle Vorgänger).
+  v4.2-Lösung: 256-Sample Cosinus-Crossfade (5.3ms) wenn fill > 75% des Buffers.
+  Buffer: 131072 Samples → Crossfade alle ~2.5 Minuten → unhörbar.
+
+
+v4.3 — 528 Hz / Custom > 440 Hz funktionieren, Pause/Seek ohne Nachhall
+  - Worklet: ratio > 1 lief vorher in den Underrun-Pfad (Signal wurde 1:1 durchgereicht,
+    also kein Pitch-Shift). Jetzt Rücksprung mit Crossfade. Messung: 528 Hz-Sinus SNR ~45 dB.
+  - Worklet: 'flush' bei pause/seeking/emptied/playing. Vorher lief nach Pause bis zu
+    ~1,85 s alter Ton weiter (Latenz-Puffer bei ratio < 1). Jetzt ~5 ms.
+  - Worklet: Sprünge (Drift-Reset, Flush, Rücksprung) per Kreuzkorrelation ausgerichtet.
+  - Worklet: bei ratio ≈ 1 (440/aus) wird aufgelaufene Latenz abgebaut.
+  - content.js/player.js: Stereo-Downmix für Surround, geteiltes Worklet-Promise,
+    Player kann mehrere Dateien nacheinander laden (vorher Fehler beim 2. createMediaElementSource).
+  - popup.js: Preset und Custom-Slider getrennt (Slider überschrieb sonst das Preset),
+    Storage-Writes entprellt (sync-Quota beim Slider-Ziehen), Anzeige v4.3.
+  - manifest.json: unnötige Rechte (scripting, activeTab) und ungültiges
+    "chrome-extension://*/*"-Match entfernt; soundtouch-worklet.js nicht mehr enthalten.

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>432Hz Player</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 20px;
+      padding: 24px;
+    }
+    h2 { color: #a78bfa; font-size: 16px; letter-spacing: 0.5px; }
+    #filename { font-size: 13px; color: #888; max-width: 400px; text-align: center; word-break: break-all; }
+    audio { width: 360px; accent-color: #7c3aed; }
+    #status {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      background: #2d2d4e;
+      color: #a78bfa;
+    }
+    #dropzone {
+      border: 2px dashed #4c4c7a;
+      border-radius: 12px;
+      padding: 32px 48px;
+      text-align: center;
+      color: #888;
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    #dropzone:hover, #dropzone.drag { border-color: #a78bfa; color: #a78bfa; }
+    #dropzone.hidden { display: none; }
+    #player.hidden { display: none; }
+    #player { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    #otherFile {
+      background: #2d2d4e; color: #a78bfa; border: 1px solid #4c4c7a;
+      border-radius: 6px; padding: 6px 14px; font-size: 12px; cursor: pointer;
+    }
+    #otherFile:hover { border-color: #a78bfa; }
+  </style>
+</head>
+<body>
+  <h2>432Hz Player</h2>
+
+  <div id="dropzone">
+    🎵 Datei hierher ziehen<br>oder klicken zum Öffnen
+    <input type="file" id="fileInput" accept="audio/*,video/*" style="display:none">
+  </div>
+
+  <div id="player" class="hidden">
+    <div id="filename"></div>
+    <audio id="audioEl" controls></audio>
+    <div id="status">Lade...</div>
+    <button id="otherFile">Andere Datei öffnen</button>
+  </div>
+
+  <script src="player.js"></script>
+</body>
+</html>
