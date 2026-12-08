@@ -1,5 +1,3 @@
-# 432hz-Converter-Browser-Extension
-With this Extension you can covert live audio from 440hz=a to 432hz=a. Also you can Choose other Frequencies and you can use Audio Files from your Device.
 # 432Hz Audio Converter
 
 Chrome-Erweiterung, die den Ton im Browser in Echtzeit von 440 Hz auf 432 Hz (oder 528 Hz bzw. eine freie Frequenz) umstimmt. Gedacht vor allem für YouTube, funktioniert aber auf jeder Seite mit `<audio>`/`<video>`. Lokale Dateien lassen sich über einen eingebauten Player abspielen.
@@ -21,6 +19,10 @@ Kostenlos, ohne Konto, ohne Datenübertragung: Alles läuft lokal im Browser.
 4. **Entpackte Erweiterung laden** und den entpackten Ordner wählen (den, in dem `manifest.json` liegt)
 
 Funktioniert auch in anderen Chromium-Browsern (Edge, Brave, …).
+
+## Binaural-Generator
+
+Eigene Seite (Popup → „Binaural-Generator öffnen“), völlig getrennt vom 432-Hz-Konverter: eigener AudioContext, eigene Einstellungen. Links läuft ein Trägerton, rechts Träger + Beat-Frequenz. Presets nach EEG-Band (Delta, Theta, Alpha, Beta), Regler für Beat, Träger und Lautstärke, Timer. **Nur mit Kopfhörern.** Die Wirkung von Binaural Beats ist wissenschaftlich uneinheitlich; das Feature ist zum Ausprobieren gedacht und macht keine Heilversprechen.
 
 ## So funktioniert es
 
@@ -51,6 +53,7 @@ Ein Tempo-Ausgleich per SoundTouch/WSOLA wurde ausprobiert und wieder verworfen 
 | `resampler-worklet.js` | Die eigentliche Signalverarbeitung |
 | `popup.html` / `popup.js` | Bedienoberfläche |
 | `player.html` / `player.js` | Player für lokale Dateien |
+| `binaural.html` / `binaural.js` | Eigenständiger Binaural-Beat-Generator (getrennt vom Konverter) |
 | `CHANGELOG.txt` | Versionsgeschichte |
 
 ## Mitmachen

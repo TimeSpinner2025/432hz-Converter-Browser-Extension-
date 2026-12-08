@@ -95,6 +95,10 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
+  document.getElementById('openBinauralBtn').addEventListener('click', () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL('binaural.html') });
+  });
+
   openFileBtn.addEventListener('click', () => {
     chrome.tabs.create({ url: chrome.runtime.getURL('player.html') });
   });

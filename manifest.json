@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "432Hz Audio Converter",
-  "version": "4.3",
+  "version": "4.4",
   "description": "Mehrere Frequenzen (432, 528, Custom) • Verbesserte Qualität • Kostenlos",
   "permissions": ["storage", "tabs"],
   "host_permissions": ["<all_urls>"],

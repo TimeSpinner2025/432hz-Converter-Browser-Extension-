@@ -30,3 +30,11 @@ v4.3 — 528 Hz / Custom > 440 Hz funktionieren, Pause/Seek ohne Nachhall
     Storage-Writes entprellt (sync-Quota beim Slider-Ziehen), Anzeige v4.3.
   - manifest.json: unnötige Rechte (scripting, activeTab) und ungültiges
     "chrome-extension://*/*"-Match entfernt; soundtouch-worklet.js nicht mehr enthalten.
+
+
+v4.4 — Binaural-Generator (eigene Seite, unabhängig vom 432-Hz-Konverter)
+  - Neue Seite binaural.html/.js: zwei Sinustöne, links Träger, rechts Träger+Beat
+    (Presets Delta 2 / Theta 6 / Alpha 10 / Beta 18 Hz, Regler für Beat 0,5–30 Hz, Träger 100–500 Hz).
+  - Eigener AudioContext, eigene Storage-Schlüssel (binaural_*), keine gemeinsamen Dateien mit content.js/player.js.
+  - Lautstärke hart auf 0,5 begrenzt, Ein-/Ausblenden, Timer 15/30/60 min.
+  - Popup: Button "Binaural-Generator öffnen".
